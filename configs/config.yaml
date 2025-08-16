@@ -1,0 +1,45 @@
+defaults:
+  - _self_
+  - model: zero_shot_segmenter
+  - dataset: medical
+  - optimizer: adam
+  - scheduler: cosine
+  - augmentation: default
+
+# Training parameters
+training:
+  epochs: 100
+  batch_size: 8
+  num_workers: 4
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  clip_grad_norm: 1.0
+  
+# Model parameters
+model:
+  encoder: "CLIP"  # CLIP encoder for zero-shot capabilities
+  decoder: "UNet"  # UNet decoder for segmentation
+  clip_model: "ViT-B/32"
+  feature_dim: 512
+  hidden_dim: 256
+
+# Dataset parameters
+dataset:
+  data_root: "data/"
+  image_size: [256, 256]
+  val_split: 0.1
+  test_split: 0.1
+
+# Logging and checkpoints
+logging:
+  wandb_project: "zero-shot-medical-segmentation"
+  log_interval: 100
+  save_interval: 1000
+  checkpoint_dir: "checkpoints/"
+
+# Metrics
+metrics:
+  - dice_score
+  - iou
+  - precision
+  - recall
